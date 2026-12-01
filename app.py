@@ -416,6 +416,23 @@ class PlantIssueChangeHistory(db.Model):
 # Parking Lot Model
 # ============================================================================
 
+class ReminderLog(db.Model):
+    """Records due-date reminders already sent so send_reminders.py never repeats one.
+
+    Keyed on the due date itself, so rescheduling an item naturally re-arms its reminders.
+    """
+    __tablename__ = 'reminder_log'
+    id = db.Column(db.Integer, primary_key=True)
+    item_type = db.Column(db.String(20), nullable=False)   # project, milestone, issue, escalation
+    item_id = db.Column(db.Integer, nullable=False)        # 0 for escalation
+    engineer_id = db.Column(db.Integer, db.ForeignKey('engineers.id'), nullable=True)  # None for escalation
+    due_date = db.Column(db.Date, nullable=False)          # escalation: the date the summary was sent
+    trigger = db.Column(db.String(20), nullable=False)     # due_7d, due_1d, overdue_0..overdue_3, weekly
+    sent_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    __table_args__ = (db.UniqueConstraint('item_type', 'item_id', 'engineer_id', 'due_date', 'trigger'),)
+
+
 class ParkingLotItem(db.Model):
     __tablename__ = 'parking_lot_items'
     id = db.Column(db.Integer, primary_key=True)
