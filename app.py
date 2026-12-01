@@ -881,7 +881,12 @@ def _build_table_map():
         'maintenance_messages': MaintenanceMessage,
         'plant_issues': PlantIssue,
         'plant_issue_assignments': PlantIssueAssignment,
-        'plant_issue_change_history': PlantIssueChangeHistory
+        'plant_issue_change_history': PlantIssueChangeHistory,
+        'parking_lot_items': ParkingLotItem,
+        'metrics': Metric,
+        'metric_values': MetricValue,
+        'metric_comments': MetricComment,
+        'reminder_log': ReminderLog
     }
 
 
