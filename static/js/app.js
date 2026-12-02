@@ -4671,6 +4671,17 @@ const KPI_CALC = {
     avg: { label: 'Average', sym: ',' }
 };
 
+// Helper: escape text for safe insertion into HTML (text content and quoted attributes)
+function escapeHtml(value) {
+    if (value === null || value === undefined) return '';
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 // Helper: month key (e.g., "2026-09")
 function kpiMkey(y, m) {
     return `${y}-${String(m + 1).padStart(2, '0')}`;

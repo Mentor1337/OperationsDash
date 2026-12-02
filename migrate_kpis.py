@@ -6,13 +6,20 @@ Safe for production - creates new tables without affecting existing data
 import sqlite3
 import os
 
-def migrate_database(db_path='instance/operations.db'):
+# Resolve relative to this script so it works no matter which directory it's run from
+DEFAULT_DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'instance', 'operations.db')
+
+
+def migrate_database(db_path=DEFAULT_DB_PATH):
     """Create KPI tables if they don't exist"""
+
+    db_path = os.path.abspath(db_path)
+    print(f"Using database: {db_path}\n")
 
     if not os.path.exists(db_path):
         print(f"Database not found at {db_path}")
-        print("The tables will be created automatically when you run app.py")
-        return True
+        print("Nothing was migrated. Check the path, or run app.py once to create the database.")
+        return False
 
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
